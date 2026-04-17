@@ -8,6 +8,8 @@ import { JarvisScreen } from './src/screens/JarvisScreen';
 import { FeedScreen } from './src/screens/FeedScreen';
 import { ActionsScreen } from './src/screens/ActionsScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
+import { CaregiverScreen } from './src/screens/CaregiverScreen';
+import { ADHDScreen } from './src/screens/ADHDScreen';
 import { initWakeWord, wakeWord } from './src/services/wakeWord';
 import { voice } from './src/services/voice';
 import { sensors } from './src/services/sensors';
@@ -152,6 +154,30 @@ export default function App() {
             options={{
               tabBarIcon: ({ focused }) => <TabIcon icon="◉" focused={focused} />,
               tabBarLabel: 'Dashboard',
+            }}
+          />
+          <Tab.Screen
+            name="Actions"
+            component={ActionsScreen}
+            options={{
+              tabBarIcon: ({ focused }) => <TabIcon icon="✓" focused={focused} />,
+              tabBarLabel: 'Actions',
+            }}
+          />
+          <Tab.Screen
+            name="ADHD"
+            component={ADHDScreen}
+            options={{
+              tabBarIcon: ({ focused }) => <TabIcon icon="🧠" focused={focused} />,
+              tabBarLabel: 'Focus',
+            }}
+          />
+          <Tab.Screen
+            name="Caregiver"
+            component={CaregiverScreen}
+            options={{
+              tabBarIcon: ({ focused }) => <TabIcon icon="🧓" focused={focused} />,
+              tabBarLabel: 'Family',
             }}
           />
           <Tab.Screen

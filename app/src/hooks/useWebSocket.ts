@@ -1,12 +1,14 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { useSignalStore } from '../stores/signalStore';
 
-const WS_URL = 'ws://localhost:3001/ws';
+// Derive WS URL from API base. Strips http(s):// prefix and appends /ws.
+const API_BASE = process.env.EXPO_PUBLIC_API_BASE || 'http://localhost:3001';
+const WS_URL = API_BASE.replace(/^http/, 'ws') + '/ws';
 const RECONNECT_DELAY = 3000;
 
 export function useWebSocket() {
   const wsRef = useRef<WebSocket | null>(null);
-  const reconnectTimer = useRef<ReturnType<typeof setTimeout>>();
+  const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { setConnected } = useSignalStore();
 
   const connect = useCallback(() => {

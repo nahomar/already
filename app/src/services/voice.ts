@@ -25,7 +25,7 @@ import { Platform } from 'react-native';
 import * as Speech from 'expo-speech';
 import type { ConversationTurn } from './types';
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = process.env.EXPO_PUBLIC_API_BASE || 'http://localhost:3001';
 
 export type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'error';
 
