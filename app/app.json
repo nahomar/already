@@ -12,9 +12,28 @@
       "resizeMode": "contain",
       "backgroundColor": "#050508"
     },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "ai.already.app"
+      "bundleIdentifier": "ai.already.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "ALREADY listens for your voice commands — \"Already, what's on tomorrow?\" — and transcribes them on-device.",
+        "NSSpeechRecognitionUsageDescription": "ALREADY converts your spoken commands to text so it can respond in context.",
+        "NSCameraUsageDescription": "ALREADY uses the camera to scan receipts, documents, and insurance cards so you don't have to type them in.",
+        "NSLocationWhenInUseUsageDescription": "ALREADY uses your location to optimize routes, surface boarding passes when you arrive at the airport, and adjust context based on where you are.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "ALREADY uses your location in the background to detect commute patterns and emergency location sharing.",
+        "NSContactsUsageDescription": "ALREADY reads your contacts so it can recognize who's calling, suggest gift ideas for birthdays, and draft messages to the right person.",
+        "NSUserNotificationsUsageDescription": "ALREADY uses notifications to surface actions that need your review (draft emails, approvals, caregiver alerts).",
+        "UIBackgroundModes": [
+          "audio",
+          "fetch",
+          "location",
+          "processing",
+          "remote-notification"
+        ],
+        "NSSupportsLiveActivities": true,
+        "NSSupportsLiveActivitiesFrequentUpdates": true
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -22,11 +41,56 @@
         "backgroundColor": "#050508"
       },
       "edgeToEdgeEnabled": true,
-      "package": "ai.already.app"
+      "package": "ai.already.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.WAKE_LOCK",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": []
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "ALREADY listens for \"Already\" to activate voice mode."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ALREADY scans receipts, documents, and insurance cards."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "ALREADY uses location for route optimization, commute detection, and context-aware behavior.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "ALREADY uses contacts to recognize people in your life — colleagues, family, doctors."
+        }
+      ],
+      [
+        "expo-background-fetch"
+      ],
+      [
+        "expo-task-manager"
+      ]
+    ]
   }
 }
