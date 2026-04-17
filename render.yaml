@@ -1,0 +1,49 @@
+# ALREADY — Render Blueprint.
+# Committing this file and pointing a Render "New Blueprint" at the repo
+# auto-provisions the services below. https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: already-server
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    plan: starter          # $7/month, upgrade to standard/pro as you scale
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: ANTHROPIC_API_KEY
+        sync: false        # set in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALREADY_AUDIT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: already-postgres
+          property: connectionString
+      # Optional — add via dashboard when ready
+      # - { key: TAVILY_API_KEY,    sync: false }
+      # - { key: BRAVE_API_KEY,     sync: false }
+      # - { key: GOOGLE_CLIENT_ID,  sync: false }
+      # - { key: GOOGLE_CLIENT_SECRET, sync: false }
+      # - { key: GOOGLE_MAPS_API_KEY,  sync: false }
+      # - { key: OPENWEATHER_API_KEY,  sync: false }
+      # - { key: ELEVENLABS_API_KEY,   sync: false }
+      # - { key: VAPI_API_KEY,         sync: false }
+      # - { key: VAPI_ASSISTANT_ID,    sync: false }
+      # - { key: PLAID_CLIENT_ID,      sync: false }
+      # - { key: PLAID_SECRET,         sync: false }
+      # - { key: PLAID_ENV,            value: sandbox }
+
+databases:
+  - name: already-postgres
+    databaseName: already
+    user: already
+    plan: starter          # $7/month, 1 GB
+    region: oregon

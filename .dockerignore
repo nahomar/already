@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.DS_Store
+*.log
+app/.expo
+app/android/build
+app/ios/build
+extension
+plan

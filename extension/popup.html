@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ALREADY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 360px;
+      min-height: 200px;
+      margin: 0;
+      padding: 16px;
+      background: #050508;
+      color: #fff;
+      font-family: -apple-system, 'SF Pro Display', sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #6366F1, #A855F7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    h1 { font-size: 14px; font-weight: 700; margin: 0; }
+    .listening {
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      margin-left: auto;
+    }
+    textarea {
+      width: 100%;
+      min-height: 60px;
+      padding: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: #6366F1; }
+    button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      background: linear-gradient(135deg, #6366F1, #A855F7);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .response {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.85);
+      display: none;
+      white-space: pre-wrap;
+    }
+    .response.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">A</div>
+    <h1>ALREADY</h1>
+    <span class="listening">· always listening</span>
+  </div>
+
+  <textarea id="input" placeholder="Already, what's on tomorrow?" autofocus></textarea>
+  <button id="send">Send</button>
+
+  <div class="response" id="response"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

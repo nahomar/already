@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ALREADY</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #050508;
+      color: #fff;
+      font-family: -apple-system, 'SF Pro Display', sans-serif;
+      min-height: 100vh;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366F1, #A855F7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    h1 { font-size: 16px; margin: 0; }
+    .section { margin-bottom: 24px; }
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .action {
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .action .icon { font-size: 16px; }
+    .action-content { flex: 1; font-size: 12px; line-height: 1.4; }
+    .action-subtitle { color: rgba(255,255,255,0.4); font-size: 10px; margin-top: 2px; }
+    .btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-approve { background: #30D15833; color: #30D158; }
+    .btn-dismiss { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); margin-left: 4px; }
+    .empty { color: rgba(255,255,255,0.3); font-size: 12px; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">A</div>
+    <h1>ALREADY</h1>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Pending Approvals</div>
+    <div id="pending"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Recently Handled</div>
+    <div id="handled"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────
+# ALREADY — Local Dev Compose
+# ─────────────────────────────────────────────────────────────
+# For hobby / development use. Runs everything on one machine.
+# For production, use docker-compose.prod.yml (points to hosted Postgres).
+#
+# Usage:
+#   cp server/.env.docker.example server/.env
+#   docker compose up --build
+#
+# Services:
+#   server      — ALREADY API
+#   postgres    — local Postgres 16 (for dev only)
+#   mqtt        — Mosquitto for zigbee2mqtt integration (optional)
+# ─────────────────────────────────────────────────────────────
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://already:already@postgres:5432/already
+      ZIGBEE2MQTT_MQTT_URL: mqtt://mqtt:1883
+    env_file:
+      - ./server/.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      # Persist audit log between restarts
+      - audit-data:/var/log/already
+    command: ["node", "dist/index.js"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: already
+      POSTGRES_PASSWORD: already
+      POSTGRES_DB: already
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./server/src/db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U already -d already"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    profiles: ["iot"]  # only starts with `docker compose --profile iot up`
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  mqtt-data:
+  audit-data:
