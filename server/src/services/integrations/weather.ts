@@ -31,7 +31,21 @@ export async function getWeatherForecast(
   try {
     const url = `https://api.openweathermap.org/data/3.0/onecall?lat=${lat}&lon=${lon}&units=imperial&appid=${OPENWEATHER_API_KEY}`;
     const res = await fetch(url);
-    const data = await res.json();
+    const data = (await res.json()) as {
+      current: {
+        temp: number;
+        feels_like: number;
+        humidity: number;
+        weather: Array<{ description: string; icon: string }>;
+      };
+      hourly: Array<{
+        dt: number;
+        temp: number;
+        weather: Array<{ description: string }>;
+        pop?: number;
+      }>;
+      alerts?: Array<{ event: string }>;
+    };
 
     return {
       current: {
@@ -41,13 +55,13 @@ export async function getWeatherForecast(
         description: data.current.weather[0]?.description || '',
         icon: mapWeatherIcon(data.current.weather[0]?.icon || ''),
       },
-      hourly: data.hourly.slice(0, 12).map((h: any) => ({
+      hourly: data.hourly.slice(0, 12).map((h) => ({
         time: new Date(h.dt * 1000).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true }),
         temp: Math.round(h.temp),
         description: h.weather[0]?.description || '',
         rainChance: Math.round((h.pop || 0) * 100),
       })),
-      alerts: (data.alerts || []).map((a: any) => a.event),
+      alerts: (data.alerts || []).map((a) => a.event),
     };
   } catch (err: any) {
     console.error('[Weather] API error:', err.message);

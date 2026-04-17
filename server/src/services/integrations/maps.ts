@@ -19,13 +19,23 @@ export async function getRouteOptions(
   try {
     const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&alternatives=true&departure_time=now&key=${GOOGLE_MAPS_KEY}`;
     const res = await fetch(url);
-    const data = await res.json();
+    const data = (await res.json()) as {
+      status: string;
+      routes?: Array<{
+        summary: string;
+        legs: Array<{
+          duration: { value: number; text: string };
+          duration_in_traffic?: { value: number; text: string };
+          distance: { text: string };
+        }>;
+      }>;
+    };
 
     if (data.status !== 'OK' || !data.routes) {
       return getMockRoutes(origin, destination);
     }
 
-    return data.routes.map((route: any) => {
+    return data.routes.map((route) => {
       const leg = route.legs[0];
       const normalDuration = leg.duration.value;
       const trafficDuration = leg.duration_in_traffic?.value || normalDuration;
