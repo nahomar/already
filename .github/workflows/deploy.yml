@@ -23,7 +23,7 @@ jobs:
       checks: read
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check that tests passed for this commit
         uses: actions/github-script@v7
         with:
@@ -60,7 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'workflow_dispatch' || vars.DEPLOY_TARGET == 'railway' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install Railway CLI
         run: npm i -g @railway/cli
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ vars.DEPLOY_TARGET == 'fly' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
@@ -118,7 +118,7 @@ jobs:
     if: always() && (needs.railway.result == 'success' || needs.fly.result == 'success' || needs.render.result == 'success')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: actions/setup-node@v4
         with:
